@@ -5,13 +5,20 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'initialization' }
-NoEffect class >> initializeThis [
-	^ self new.
+{ #category : 'playing' }
+NoEffect >> affect: aShip in: aGame [
+
+	^ self
 ]
 
-{ #category : 'playing' }
-NoEffect >> applyTo: aShip in: aGame [
+{ #category : 'test' }
+NoEffect >> allowsBattlesOnItsCell [
 
-	^ 'No effects are applied'
+	^ true
+]
+
+{ #category : 'applying' }
+NoEffect >> scope [
+
+	^ NoShipsScope new
 ]

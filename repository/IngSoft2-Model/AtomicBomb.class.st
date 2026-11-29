@@ -5,13 +5,15 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'initialization' }
-AtomicBomb class >> initializeThis [
-	^ self new.
+{ #category : 'playing' }
+AtomicBomb >> affect: aShip in: aGame [
+
+	aGame sendToStart: aShip.
+	aGame damage: aShip
 ]
 
-{ #category : 'playing' }
-AtomicBomb >> applyTo: aShip in: aGame [
+{ #category : 'applying' }
+AtomicBomb >> scope [
 
-	aGame applyAtomicEffectOn: aShip
+	^ AllShipsScope new
 ]

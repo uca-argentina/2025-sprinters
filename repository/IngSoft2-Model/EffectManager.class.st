@@ -2,42 +2,32 @@ Class {
 	#name : 'EffectManager',
 	#superclass : 'Object',
 	#instVars : [
-		'lastRealEffect'
+		'lastApplication'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'accessing' }
-EffectManager class >> creation [
-
-	^ self new initialization
-]
-
-{ #category : 'as yet unclassified' }
+{ #category : 'applying' }
 EffectManager >> apply: anEffect to: aShip in: aGame [
 
-	(anEffect isCardGiver) ifTrue: [
-		aGame cardManager drawCardOn: aShip.
-		^ self ].
-	anEffect applyTo: aShip in: aGame.
-	self registerEffect: anEffect
+	| concreteEffect |
+	concreteEffect := anEffect effectFor: aShip.
+	lastApplication := EffectApplication
+		                   of: concreteEffect
+		                   within: (aGame scopeOf: concreteEffect landedAt: aShip position).
+	lastApplication applyLandedBy: aShip in: aGame
 ]
 
 { #category : 'initialization' }
-EffectManager >> initialization [
+EffectManager >> initialize [
 
-	lastRealEffect := NoEffect new
-]
-
-{ #category : 'accessing' }
-EffectManager >> lastRealEffect [
-
-	^ lastRealEffect
+	super initialize.
+	lastApplication := EffectApplication of: NoEffect new within: NoShipsScope new
 ]
 
 { #category : 'as yet unclassified' }
-EffectManager >> registerEffect: anEffect [
+EffectManager >> repeatLastEffectOn: aShip in: aGame [
 
-	lastRealEffect := anEffect
+	lastApplication applyLandedBy: aShip in: aGame
 ]
